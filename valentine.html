@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Aditi ❤️ Anant</title>
+
+<style>
+
+/* BODY */
+body{
+background: radial-gradient(circle at top,#1b0030,#050010);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Poppins,sans-serif;
+overflow:hidden;
+transition:0.6s;
+}
+
+/* THEME BUTTON */
+.theme-btn{
+position:fixed;
+top:15px;
+right:15px;
+padding:8px 14px;
+border:none;
+border-radius:20px;
+background:#ff4da6;
+color:white;
+cursor:pointer;
+z-index:10;
+}
+
+/* STARS */
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+opacity:0.8;
+animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+from{opacity:0.3;}
+to{opacity:1;}
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:45px;
+border-radius:25px;
+text-align:center;
+width:380px;
+box-shadow:0 0 30px rgba(255,0,150,0.5);
+color:white;
+z-index:2;
+}
+
+/* HEART */
+.big-heart{
+font-size:80px;
+animation:pulse 1.2s infinite;
+color:#ff4da6;
+}
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+/* TEXT */
+h2{
+color:#ff8fd1;
+margin-bottom:15px;
+}
+
+p{
+line-height:2;
+margin:14px 0;
+letter-spacing:0.6px;
+font-size:16px;
+}
+
+#question{
+min-height:60px;
+}
+
+/* BUTTONS */
+button{
+padding:10px 22px;
+border:none;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+margin:5px;
+}
+
+#yesBtn{
+background:linear-gradient(45deg,#ff4da6,#ff1aff);
+color:white;
+}
+
+#noBtn{
+background:#444;
+color:white;
+position:absolute;
+}
+
+/* FLOATING HEARTS */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:18px;
+animation:float 4s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* LOVE EMOJI */
+.loveEmoji{
+position:fixed;
+bottom:-20px;
+font-size:22px;
+animation:floatUp 5s linear infinite;
+}
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* FIREWORK */
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+0%{transform:scale(1);}
+100%{transform:scale(20);opacity:0;}
+}
+
+audio{
+position:fixed;
+bottom:10px;
+left:10px;
+opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="theme-btn" onclick="changeTheme()">🎨 Theme</button>
+
+<audio id="bgMusic" autoplay loop controls>
+<source src="Hamdard Lofi.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+
+<div class="big-heart">❤️‍🔥💖</div>
+
+<h2 id="question"></h2>
+
+<div class="buttons">
+<button id="yesBtn" onclick="nextQuestion()">Yes 💕</button>
+<button id="noBtn" onmouseover="moveNo()">No 😝</button>
+</div>
+
+</div>
+
+<script>
+
+/* NAMES */
+let yourName="Anant";
+let partnerName="Aditi";
+
+/* QUESTIONS */
+let questions=[
+"Ek secret bataun? 😳",
+"Kya tumhe pata hai tum kitni special ho? 💗",
+"Kya tum meri duniya banna chahti ho? 🌍❤️",
+"Kya tum hamesha mere saath rahogi? 🥺",
+"Kya tum meri Valentine banogi? 💖"
+];
+
+let index=0;
+
+/* TYPING EFFECT */
+function typeText(text){
+let i=0;
+let q=document.getElementById("question");
+q.innerText="";
+let timer=setInterval(()=>{
+q.innerText+=text.charAt(i);
+i++;
+if(i>=text.length) clearInterval(timer);
+},50);
+}
+
+/* NEXT QUESTION */
+function nextQuestion(){
+index++;
+if(index<questions.length){
+typeText(questions[index]);
+}else{
+document.getElementById("card").innerHTML=`
+<div class="big-heart">❤️‍🔥💖</div>
+
+<h2>Aditi ❤️</h2>
+
+<p>Tum meri zindagi ka sabse khoobsurat hissa ho ✨</p>
+
+<p>Main tumse aaj nahi...</p>
+
+<p>Har din, har pal, har saans me pyaar karta hoon 💞</p>
+
+<p>Hamesha mere saath rehna 🥺❤️</p>
+
+<p>Forever Yours,<br>Anant 💖</p>
+`;
+startFireworks();
+}
+}
+
+/* NO BUTTON MOVE */
+function moveNo(){
+let btn=document.getElementById("noBtn");
+btn.style.left=Math.random()*(window.innerWidth-100)+"px";
+btn.style.top=Math.random()*(window.innerHeight-100)+"px";
+}
+
+/* HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),4000);
+},300);
+
+/* LOVE EMOJI */
+setInterval(()=>{
+let e=document.createElement("div");
+e.classList.add("loveEmoji");
+let arr=["😘","🤗","💋","😍","❤️","💖"];
+e.innerHTML=arr[Math.floor(Math.random()*arr.length)];
+e.style.left=Math.random()*100+"vw";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),5000);
+},400);
+
+/* FIREWORKS */
+function startFireworks(){
+setInterval(()=>{
+let f=document.createElement("div");
+f.classList.add("firework");
+f.style.left=Math.random()*window.innerWidth+"px";
+f.style.top=Math.random()*window.innerHeight+"px";
+f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+},300);
+}
+
+/* STARS */
+for(let i=0;i<120;i++){
+let s=document.createElement("div");
+s.classList.add("star");
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+}
+
+/* THEMES */
+let themes=[
+"radial-gradient(circle at top,#1b0030,#050010)",
+"radial-gradient(circle at top,#001f3f,#000814)",
+"radial-gradient(circle at top,#330000,#120000)",
+"radial-gradient(circle at top,#2b0033,#14001a)"
+];
+let themeIndex=0;
+
+function changeTheme(){
+themeIndex++;
+if(themeIndex>=themes.length) themeIndex=0;
+document.body.style.background=themes[themeIndex];
+}
+
+/* FIRST QUESTION */
+typeText(questions[0]);
+
+/* SOFT MUSIC */
+document.getElementById("bgMusic").volume=0.4;
+
+</script>
+
+</body>
+</html>
